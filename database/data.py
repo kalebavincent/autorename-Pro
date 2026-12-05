@@ -6,15 +6,26 @@ Config = settings
 
 class Database:
     def __init__(self, uri, database_name):
+        self.uri = uri
+        self.database_name = database_name
+        self._client = None
+        self.hyoshcoder = None
+        self.col = None
+
+    async def initialize(self):
+        """Create the Motor client on the active Pyrogram asyncio loop."""
+        if self._client is not None:
+            self._client.close()
+
+        self._client = motor.motor_asyncio.AsyncIOMotorClient(self.uri)
+        self.hyoshcoder = self._client[self.database_name]
+        self.col = self.hyoshcoder.user
+
         try:
-            self._client = motor.motor_asyncio.AsyncIOMotorClient(uri)
-            self._client.server_info()  
+            await self._client.admin.command("ping")
             logging.info("Successfully connected to MongoDB")
         except Exception as e:
             logging.error(f"Failed to connect to MongoDB: {e}")
-            raise e  
-        self.hyoshcoder = self._client[database_name]
-        self.col = self.hyoshcoder.user
 
     def new_user(self, id):
         return dict(

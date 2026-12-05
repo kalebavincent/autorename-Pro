@@ -35,6 +35,7 @@ class Bot(Client):
 
     async def start(self):
         await super().start()
+        await hyoshcoder.initialize()
         me = await self.get_me()
         self.mention = me.mention
         self.username = me.username  
