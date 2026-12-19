@@ -182,3 +182,7 @@ node_modules/
 
 output/
 
+
+# Sessions Pyrogram (donnent accès au bot)
+*.session
+*.session-journal

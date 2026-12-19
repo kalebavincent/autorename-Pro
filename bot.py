@@ -64,6 +64,7 @@ class Bot(Client):
 
     async def start(self, *args, **kwargs):
         await super().start(*args, **kwargs)
+        await hyoshcoder.initialize()
         # Charger les configurations de /bset sauvegardées dans MongoDB
         try:
             from config import config_dict
